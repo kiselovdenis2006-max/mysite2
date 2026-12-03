@@ -74,6 +74,14 @@ ADMIN = """
 """
 
 
+from werkzeug.middleware.proxy_fix import ProxyFix
+
+app.wsgi_app = ProxyFix(
+    app.wsgi_app,
+    x_for=1,
+    x_proto=1
+)
+
 def client_ip():
     return request.remote_addr or "unknown"
 
